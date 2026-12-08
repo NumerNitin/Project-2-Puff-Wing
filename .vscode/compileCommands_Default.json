@@ -1,0 +1,42 @@
+[
+	{
+		"file": "F:\\Project-2-Puff Wing\\Puff_Wing\\Source\\Puff_Wing\\PlayerInterface.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe",
+			"@F:\\Project-2-Puff Wing\\Puff_Wing\\.vscode\\compileCommands_Default\\Puff_Wing.0.rsp"
+		],
+		"directory": "E:\\Unreal Engine\\UE_5.8\\Engine\\Source"
+	},
+	{
+		"file": "F:\\Project-2-Puff Wing\\Puff_Wing\\Source\\Puff_Wing\\PuffWingCharacter.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe",
+			"@F:\\Project-2-Puff Wing\\Puff_Wing\\.vscode\\compileCommands_Default\\Puff_Wing.0.rsp"
+		],
+		"directory": "E:\\Unreal Engine\\UE_5.8\\Engine\\Source"
+	},
+	{
+		"file": "F:\\Project-2-Puff Wing\\Puff_Wing\\Source\\Puff_Wing\\PuffWingGameMode.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe",
+			"@F:\\Project-2-Puff Wing\\Puff_Wing\\.vscode\\compileCommands_Default\\Puff_Wing.0.rsp"
+		],
+		"directory": "E:\\Unreal Engine\\UE_5.8\\Engine\\Source"
+	},
+	{
+		"file": "F:\\Project-2-Puff Wing\\Puff_Wing\\Source\\Puff_Wing\\Puff_Wing.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe",
+			"@F:\\Project-2-Puff Wing\\Puff_Wing\\.vscode\\compileCommands_Default\\Puff_Wing.0.rsp"
+		],
+		"directory": "E:\\Unreal Engine\\UE_5.8\\Engine\\Source"
+	},
+	{
+		"file": "F:\\Project-2-Puff Wing\\Puff_Wing\\Source\\Puff_Wing\\Puff_WingGameModeBase.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\cl.exe",
+			"@F:\\Project-2-Puff Wing\\Puff_Wing\\.vscode\\compileCommands_Default\\Puff_Wing.0.rsp"
+		],
+		"directory": "E:\\Unreal Engine\\UE_5.8\\Engine\\Source"
+	}
+]
