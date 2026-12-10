@@ -15,6 +15,7 @@ class UGameModeInterface : public UInterface
 
 class APipeObstacle;
 class UGamePlayWidget;
+class IPlayerInterface;
 
 class PUFF_WING_API IGameModeInterface
 {
@@ -30,4 +31,10 @@ public:
 	virtual void StopPipesMovement() = 0;
 
 	virtual void GameRestart() = 0;
+
+	virtual IPlayerInterface* GetPlayerInterface() = 0;
+
+	virtual void StartGame() = 0;
+
+
 };

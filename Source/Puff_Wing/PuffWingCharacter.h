@@ -24,9 +24,11 @@ public:
 	// Sets default values for this character's properties
 	APuffWingCharacter();
 
+	UFUNCTION()
 	virtual void Flap() override;
 	virtual bool IncrementScore() override;
 	virtual void Die() override;
+	virtual void SetGravityScale(float NewScale) override;
 
 protected:
 	// Called when the game starts or when spawned

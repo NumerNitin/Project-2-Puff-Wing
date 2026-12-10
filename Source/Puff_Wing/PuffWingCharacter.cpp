@@ -12,6 +12,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "kismet/GameplayStatics.h"
 #include "GameInstanceInterface.h"
+#include "PlayerInterface.h"
 
 // Sets default values
 APuffWingCharacter::APuffWingCharacter()
@@ -27,7 +28,7 @@ APuffWingCharacter::APuffWingCharacter()
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm);
 
-	GetCharacterMovement()->GravityScale = 3.0f;
+	GetCharacterMovement()->GravityScale = 0.0f;
 
 }
 
@@ -49,6 +50,11 @@ bool APuffWingCharacter::IncrementScore()
 		if (GameModeInterface)
 		{
 			GameModeInterface->GetGamePlayWidgetReference()->UpdateScoreText(Score);
+
+			if (Score > HighScore)
+			{
+				GameModeInterface->GetGamePlayWidgetReference()->SetHighScoreText(Score);
+			}
 		}
 		return true;
 	}
@@ -78,6 +84,12 @@ void APuffWingCharacter::Die()
 			}
 		}
 	}
+}
+
+
+void APuffWingCharacter::SetGravityScale(float NewScale)
+{
+	GetCharacterMovement()->GravityScale = NewScale;
 }
 
 

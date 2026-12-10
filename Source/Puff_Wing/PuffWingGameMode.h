@@ -9,6 +9,7 @@
 
 class APipeObstacle;
 class UGamePlayWidget;
+class IPlayerInterface;
 
 UCLASS()
 class PUFF_WING_API APuffWingGameMode : public AGameMode, public IGameModeInterface
@@ -30,6 +31,13 @@ public:
 
 	virtual void GameRestart() override;
 
+	virtual IPlayerInterface* GetPlayerInterface() override
+	{
+		return PlayerInterface;
+	}
+
+	virtual void StartGame() override;
+
 private:
 
 	TArray<AActor*> PipeObstacles;
@@ -38,4 +46,9 @@ private:
 	TSubclassOf<UGamePlayWidget> GamePlayWidgetClass;
 
 	UGamePlayWidget* GamePlayWidget;
+
+	IPlayerInterface* PlayerInterface;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Parameters")
+	float GravityScale = 3.0f;
 };

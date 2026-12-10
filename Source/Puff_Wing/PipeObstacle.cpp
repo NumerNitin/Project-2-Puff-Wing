@@ -41,7 +41,7 @@ APipeObstacle::APipeObstacle()
 	MovementComponent->InitialSpeed = MoveSpeed;
 	MovementComponent->MaxSpeed = MoveSpeed;
 	MovementComponent->Velocity = FVector(-1.0f, 0.0f, 0.0f);
-	MovementComponent->SetAutoActivate(true);
+	MovementComponent->SetAutoActivate(false);
 
 	ScoreBoxComponent = CreateDefaultSubobject<UBoxComponent>(TEXT("ScoreBox"));
 	ScoreBoxComponent->SetupAttachment(RootComponent);
@@ -114,6 +114,14 @@ void APipeObstacle::DeactivateMovementComponent()
 	if (MovementComponent)
 	{
 		MovementComponent->Deactivate();
+	}
+}
+
+void APipeObstacle::ActivateMovementComponent()
+{
+	if (MovementComponent)
+	{
+		MovementComponent->Activate();
 	}
 }
 

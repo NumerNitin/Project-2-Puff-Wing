@@ -26,4 +26,5 @@ public:
 	virtual void Flap() = 0;
 	virtual bool IncrementScore() = 0;
 	virtual void Die() = 0;
+	virtual void SetGravityScale(float NewScale) = 0;
 };

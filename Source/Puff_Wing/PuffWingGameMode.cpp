@@ -6,6 +6,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "PipeObstacle.h"
 #include "GamePlayWidget.h"
+#include "PlayerInterface.h"
 
 void APuffWingGameMode::BeginPlay()
 {
@@ -23,16 +24,40 @@ void APuffWingGameMode::BeginPlay()
 	}
 	APuffWingCharacter* PuffWingCharacter = Cast<APuffWingCharacter>(UGameplayStatics::GetActorOfClass(GetWorld(), APuffWingCharacter::StaticClass()));
 
-	if (PuffWingCharacter) {
+	if (PuffWingCharacter) 
+	{
+		PlayerInterface = Cast<IPlayerInterface>(PuffWingCharacter);
+
 		APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 
 		if (PlayerController) {
 
 			PlayerController->Possess(PuffWingCharacter);
+
+			int ViewPortSizeX, ViewPortSizeY;
+
+			PlayerController->GetViewportSize(ViewPortSizeX, ViewPortSizeY);
+
+			FVector2D ScreenMiddle = FVector2D(ViewPortSizeX / 2, ViewPortSizeY / 2);
+
+			FVector WorldLocation;
+			FVector WorldDirection;
+
+			PlayerController->DeprojectScreenPositionToWorld(ScreenMiddle.X, ScreenMiddle.Y, WorldLocation, WorldDirection);
+
+			FVector CurrentLocation = PuffWingCharacter->GetActorLocation();
+			FVector NewLocation = FVector(CurrentLocation.X, CurrentLocation.Y, WorldLocation.Z);
+			PuffWingCharacter->SetActorLocation(NewLocation);
 		}
 	}
 
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APipeObstacle::StaticClass(), PipeObstacles);
+
+	if (!PipeObstacles.IsEmpty()) 
+	{
+		FVector CurrentLocation = PipeObstacles[0]->GetActorLocation();
+		PipeObstacles[0]->SetActorLocation(FVector(CurrentLocation.X, CurrentLocation.Y, 100.0f));
+	}
 }
 
 void APuffWingGameMode::ReuseObstacle(APipeObstacle* PipeToReuse)
@@ -74,4 +99,22 @@ void APuffWingGameMode::StopPipesMovement()
 void APuffWingGameMode::GameRestart()
 {
 	RestartGame();
+}
+
+void APuffWingGameMode::StartGame()
+{
+	for (AActor* PipeActor : PipeObstacles) 
+	{
+		APipeObstacle* PipeObstacle = Cast<APipeObstacle>(PipeActor);
+
+		if (PipeObstacle)
+		{
+			PipeObstacle->ActivateMovementComponent();
+		}
+	}
+
+	if (PlayerInterface)
+	{
+		PlayerInterface->SetGravityScale(GravityScale);
+	}
 }

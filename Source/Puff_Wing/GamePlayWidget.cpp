@@ -7,6 +7,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "Components/Button.h"
 #include "GameInstanceInterface.h"
+#include "PlayerInterface.h"
 
 void UGamePlayWidget::UpdateScoreText(int Score)
 {
@@ -45,6 +46,11 @@ void UGamePlayWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
+	if (StartTextAnimation)
+	{
+		PlayAnimation(StartTextAnimation, 0.0f, 0, EUMGSequencePlayMode::PingPong, 1.0f, false);
+	}
+
 	if(GetWorld())
 	{
 		if (AGameModeBase* GameMode = GetWorld()->GetAuthGameMode())
@@ -68,4 +74,30 @@ void UGamePlayWidget::NativeConstruct()
 	}
 
 	RestartButton->OnClicked.AddDynamic(this, &UGamePlayWidget::RestartGame);
+	StartGameButton->OnClicked.AddDynamic(this, &UGamePlayWidget::StartGame);
+}
+
+void UGamePlayWidget::StartGame()
+{
+	if (GameModeInterface) 
+	{
+		StartGameButton->OnClicked.RemoveAll(this);
+
+		if (GameModeInterface->GetPlayerInterface())
+		{
+			IPlayerInterface* PlayerInterface = GameModeInterface->GetPlayerInterface();
+
+			PlayerInterface->Flap();
+
+			StartGameButton->OnPressed.AddDynamic(PlayerInterface, &IPlayerInterface::Flap);
+		}
+
+		GameModeInterface->StartGame();
+		UpdateScoreText(0);
+		StopAnimation(StartTextAnimation);
+		FSlateFontInfo FontInfo = ScoreText->GetFont();
+		FontInfo.Size = ScoreFontSize;
+		ScoreText->SetFont(FontInfo);
+		
+	}
 }

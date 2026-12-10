@@ -41,4 +41,16 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UTextBlock* HighScoreText;
 
+	UPROPERTY(meta = (BindWidget))
+	UButton* StartGameButton;
+
+	UFUNCTION()
+	void StartGame();
+
+	UPROPERTY(Transient, meta = (BindWidgetAnim))
+	UWidgetAnimation* StartTextAnimation;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Parameters")
+	float ScoreFontSize = 150.0f;
+
 };
