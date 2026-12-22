@@ -26,6 +26,7 @@ public:
 
 	UFUNCTION()
 	virtual void Flap() override;
+	void HandleFlapInput();
 	virtual bool IncrementScore() override;
 	virtual void Die() override;
 	virtual void SetGravityScale(float NewScale) override;
@@ -75,6 +76,8 @@ private:
 	IGameInstanceInterface* GameInstanceInterface;
 
 	int HighScore;
+
+	bool bGameStarted = false;
 };
 
 

@@ -23,6 +23,9 @@ public:
 
 	void SetHighScoreText(int HighScore);
 
+	UFUNCTION()
+	void StartGame();
+
 private:
 
 	UPROPERTY(meta = (BindWidget))
@@ -44,8 +47,6 @@ private:
 	UPROPERTY(meta = (BindWidget))
 	UButton* StartGameButton;
 
-	UFUNCTION()
-	void StartGame();
 
 	UPROPERTY(Transient, meta = (BindWidgetAnim))
 	UWidgetAnimation* StartTextAnimation;

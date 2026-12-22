@@ -7,6 +7,7 @@
 #include "PipeObstacle.h"
 #include "GamePlayWidget.h"
 #include "PlayerInterface.h"
+#include "GameFramework/PlayerController.h"
 
 void APuffWingGameMode::BeginPlay()
 {
@@ -34,6 +35,11 @@ void APuffWingGameMode::BeginPlay()
 
 			PlayerController->Possess(PuffWingCharacter);
 
+			PlayerController->bShowMouseCursor = false;
+
+			FInputModeGameOnly InputMode;
+			PlayerController->SetInputMode(InputMode);
+
 			int ViewPortSizeX, ViewPortSizeY;
 
 			PlayerController->GetViewportSize(ViewPortSizeX, ViewPortSizeY);
@@ -52,6 +58,14 @@ void APuffWingGameMode::BeginPlay()
 	}
 
 	UGameplayStatics::GetAllActorsOfClass(GetWorld(), APipeObstacle::StaticClass(), PipeObstacles);
+
+	PipeObstacles.Sort(
+		[](const AActor& A, const AActor& B)
+		{
+			return A.GetActorLocation().X <
+				B.GetActorLocation().X;
+		}
+	);
 
 	if (!PipeObstacles.IsEmpty()) 
 	{

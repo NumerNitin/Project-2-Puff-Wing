@@ -13,6 +13,8 @@
 #include "kismet/GameplayStatics.h"
 #include "GameInstanceInterface.h"
 #include "PlayerInterface.h"
+#include "GameFramework/PlayerController.h"
+#include "Blueprint/WidgetLayoutLibrary.h"
 
 // Sets default values
 APuffWingCharacter::APuffWingCharacter()
@@ -35,6 +37,39 @@ APuffWingCharacter::APuffWingCharacter()
 void APuffWingCharacter::Flap()
 {
 	LaunchCharacter(FVector(0.0f, 0.0f, Flapstrength), true, true);
+}
+
+void APuffWingCharacter::HandleFlapInput()
+{
+	if (bDead)
+	{
+		return;
+	}
+
+	if (!bGameStarted)
+	{
+		if (PlayerController &&
+			!PlayerController->WasInputKeyJustPressed(EKeys::LeftMouseButton))
+		{
+			return;
+		}
+
+		if (GameModeInterface)
+		{
+			UGamePlayWidget* Widget =
+				GameModeInterface->GetGamePlayWidgetReference();
+
+			if (Widget)
+			{
+				bGameStarted = true;
+				Widget->StartGame();
+			}
+		}
+	}
+	else
+	{
+		Flap();
+	}
 }
 
 bool APuffWingCharacter::IncrementScore()
@@ -63,17 +98,41 @@ bool APuffWingCharacter::IncrementScore()
 
 void APuffWingCharacter::Die()
 {
-	if (GetMesh()) 
+	if (GetMesh())
 	{
 		bDead = true;
+
 		GetMesh()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		GetMesh()->SetSimulatePhysics(true);
+
 		SetActorTickEnabled(true);
 
 		if (GameModeInterface)
 		{
 			GameModeInterface->StopPipesMovement();
-			GameModeInterface->GetGamePlayWidgetReference()->ShowRestartButton();
+
+			UGamePlayWidget* Widget =
+				GameModeInterface->GetGamePlayWidgetReference();
+
+			if (Widget)
+			{
+				Widget->ShowRestartButton();
+
+				if (PlayerController)
+				{
+					PlayerController->bShowMouseCursor = true;
+
+					FInputModeGameAndUI InputMode;
+
+					InputMode.SetWidgetToFocus(Widget->TakeWidget());
+
+					InputMode.SetLockMouseToViewportBehavior(
+						EMouseLockMode::DoNotLock
+					);
+
+					PlayerController->SetInputMode(InputMode);
+				}
+			}
 		}
 
 		if (Score > HighScore)
@@ -155,8 +214,7 @@ void APuffWingCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		}
 		if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 		{
-
-			EnhancedInputComponent->BindAction(FlapAction, ETriggerEvent::Triggered, this, &APuffWingCharacter::Flap);
+			EnhancedInputComponent->BindAction(FlapAction, ETriggerEvent::Started, this, &APuffWingCharacter::HandleFlapInput);
 		}
 	}
 }

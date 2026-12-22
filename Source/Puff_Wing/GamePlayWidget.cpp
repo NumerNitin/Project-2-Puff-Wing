@@ -74,22 +74,19 @@ void UGamePlayWidget::NativeConstruct()
 	}
 
 	RestartButton->OnClicked.AddDynamic(this, &UGamePlayWidget::RestartGame);
-	StartGameButton->OnClicked.AddDynamic(this, &UGamePlayWidget::StartGame);
 }
 
 void UGamePlayWidget::StartGame()
 {
 	if (GameModeInterface) 
 	{
-		StartGameButton->OnClicked.RemoveAll(this);
+		//StartGameButton->OnClicked.RemoveAll(this);
 
 		if (GameModeInterface->GetPlayerInterface())
 		{
 			IPlayerInterface* PlayerInterface = GameModeInterface->GetPlayerInterface();
 
 			PlayerInterface->Flap();
-
-			StartGameButton->OnPressed.AddDynamic(PlayerInterface, &IPlayerInterface::Flap);
 		}
 
 		GameModeInterface->StartGame();
